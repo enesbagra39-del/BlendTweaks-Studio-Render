@@ -1,0 +1,50 @@
+# BlendTweaks Studio Render
+
+**One-click 3D asset studio render pack for Blender (3.6 / 4.x / 5.x).**
+
+Turn any 3D model into a marketplace-ready showcase (TurboSquid, CGTrader, Sketchfab, ArtStation, Fab, or portfolio) with a single click — complete with smart bounding-box framing, inverse-square 3-point studio lighting, and non-destructive scene restoration.
+
+> **100% Free & Open-Source (GPL-3.0-or-later)** — Official Blender Extension format, ready for Blender Extensions, GitHub, and Gumroad (Pay What You Want)!
+
+---
+
+## Features
+
+- **Smart Auto-Framing:** Automatically computes world-space bounding boxes so tiny props (like a mouse) and huge assets both fill ~82–85% of the frame with zero manual camera tweaking.
+- **Inverse-Square 3-Point Studio Rig:** Key, Fill, and Rim `AREA` lights automatically scaled by `distance²` so lighting never blows out on small models or looks dim on large ones.
+- **Complete 5-Pass Studio Pack (All Toggleable):**
+  1. **Search Main (`01_search_main.png`):** 1:1 square (`1200×1200`) hero shot on exact `RGB(247, 247, 247)` background (`Standard` view transform + `LightPath` camera-ray separation so the background is pure while the asset gets balanced ambient light).
+  2. **5 Studio Beauty Angles (`02_angle_1.png` – `06_angle_5.png`):** `1920×1080` curated angles on a dark studio backdrop.
+  3. **Clay + Wireframe (`07_wireframe.png` & `08_wireframe_back.png`):** Front and back topology renders using auto-scaled wireframe thickness.
+  4. **UV Checker (`09_uv_checker.png`):** `1024×1024` color grid UV layout verification shot.
+  5. **360° Turntable (`turntable/frame_001.png` – `frame_036.png`):** Full 360° PNG sequence (customizable frame count).
+- **Non-Destructive:** Snapshots and restores your original camera, lights, world, materials, modifiers, and render settings — even if you press `ESC` mid-render.
+- **Viewport Rig Preview:** Preview the studio camera and lights before rendering, and clear them with one click.
+
+---
+
+## Installation
+
+1. Download `blendtweaks_studio_render-1.0.0.zip` from **Releases** (or **Gumroad**).
+2. Open Blender → **Edit → Preferences → Add-ons** (or **Get Extensions** in Blender 4.2+).
+3. Click the dropdown menu (top right) → **Install from Disk...**
+4. Select `blendtweaks_studio_render-1.0.0.zip` and enable **Render: BlendTweaks Studio Render**.
+5. Press `N` in the 3D Viewport and open the **BlendTweaks** tab.
+
+---
+
+## Usage
+
+1. Load your 3D model (or select specific meshes and choose **Selected Meshes**).
+2. Pick your **Output Folder** (defaults to `//studio_renders` next to your `.blend` file, or `Desktop/BlendTweaks_Renders` if unsaved).
+3. Choose which passes to render and click **Render Studio Pack**.
+4. Press **`ESC`** at any time to cancel safely without leaving temporary lights, materials, or modifiers behind.
+
+---
+
+## Support BlendTweaks
+
+- **YouTube:** [BlendTweaks](https://www.youtube.com/@BlendTweaks)
+- **GitHub:** [github.com/enesbagra39-del](https://github.com/enesbagra39-del)
+- **Gumroad (Pay What You Want):** [gaydor05.gumroad.com](https://gaydor05.gumroad.com)
+- **License:** GPL-3.0-or-later — free for personal and commercial use.

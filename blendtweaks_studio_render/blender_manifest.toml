@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+
+id = "blendtweaks_studio_render"
+version = "1.0.0"
+name = "BlendTweaks Studio Render"
+tagline = "One-click studio renders, wireframe, UV checker & 360 turntable"
+maintainer = "BlendTweaks"
+type = "add-on"
+
+website = "https://github.com/enesbagra39-del/BlendTweaks-Studio-Render"
+tags = ["Render", "Lighting", "Camera"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+[permissions]
+files = "Save rendered PNG images and remember output folder"
+network = "Check GitHub Releases for addon updates on request"

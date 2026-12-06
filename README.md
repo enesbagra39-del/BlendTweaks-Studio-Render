@@ -1,10 +1,22 @@
 # BlendTweaks Studio Render
 
+![BlendTweaks Studio Render Showcase](docs/images/featured_1920x1080.png)
+
 **One-click 3D asset studio render pack for Blender (3.6 / 4.x / 5.x).**
 
 Turn any 3D model into a marketplace-ready showcase (TurboSquid, CGTrader, Sketchfab, ArtStation, Fab, or portfolio) with a single click — complete with smart bounding-box framing, inverse-square 3-point studio lighting, and non-destructive scene restoration.
 
 > **100% Free & Open-Source (GPL-3.0-or-later)** — Official Blender Extension format, ready for Blender Extensions, GitHub, and Gumroad (Pay What You Want)!
+
+---
+
+## Gallery & In-App UI
+
+| All-in-One Studio Passes | Clean Blender N-Panel UI & Studio Rig |
+|---|---|
+| ![Render Passes](docs/images/preview_passes_1920x1080.png) | ![In-App UI](docs/images/preview_ui_1920x1080.png) |
+
+![Multi-Angle Auto-Framing](docs/images/preview_angles_1920x1080.png)
 
 ---
 

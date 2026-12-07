@@ -2,11 +2,19 @@
 
 ![BlendTweaks Studio Render Showcase](docs/images/featured_1920x1080.png)
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=BToSUSqw810" target="_blank"><img src="https://img.shields.io/badge/YouTube-Watch%202--Min%20Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white" /></a>
+  <a href="https://github.com/enesbagra39-del/BlendTweaks-Studio-Render/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20Release-00F5D4?style=for-the-badge&logo=github&logoColor=0f172a" /></a>
+  <a href="https://gaydor05.gumroad.com/l/bhzqpd" target="_blank"><img src="https://img.shields.io/badge/Gumroad-Free%20%2F%20Support-FF90E8?style=for-the-badge&logo=gumroad&logoColor=0f172a" /></a>
+</p>
+
 **One-click 3D asset studio render pack for Blender (3.6 / 4.x / 5.x).**
 
 Turn any 3D model into a marketplace-ready showcase (TurboSquid, CGTrader, Sketchfab, ArtStation, Fab, or portfolio) with a single click — complete with smart bounding-box framing, inverse-square 3-point studio lighting, and non-destructive scene restoration.
 
 > **100% Free & Open-Source (GPL-3.0-or-later)** — Official Blender Extension format, ready for Blender Extensions, GitHub, and Gumroad (Pay What You Want)!
+>
+> **Watch the Showcase Video:** [BlendTweaks Studio Render on YouTube](https://www.youtube.com/watch?v=BToSUSqw810&list=PLK4uBd7wnqu8)
 
 ---
 

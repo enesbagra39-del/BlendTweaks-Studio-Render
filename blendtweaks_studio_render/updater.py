@@ -11,8 +11,8 @@ from dataclasses import dataclass
 
 import bpy
 
-CURRENT_VERSION: tuple[int, int, int] = (1, 0, 0)
-CURRENT_VERSION_STR: str = "1.0.0"
+CURRENT_VERSION: tuple[int, int, int] = (1, 0, 1)
+CURRENT_VERSION_STR: str = "1.0.1"
 GITHUB_REPO: str = "enesbagra39-del/BlendTweaks-Studio-Render"
 RELEASES_API_URL: str = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 RELEASES_PAGE_URL: str = f"https://github.com/{GITHUB_REPO}/releases"

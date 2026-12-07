@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "blendtweaks_studio_render"
-version = "1.0.0"
+version = "1.0.1"
 name = "BlendTweaks Studio Render"
 tagline = "One-click studio renders, wireframe, UV checker & 360 turntable"
 maintainer = "BlendTweaks"

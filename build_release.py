@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 ADDON_DIR = ROOT / "blendtweaks_studio_render"
 DIST_DIR = ROOT / "dist"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 ZIP_NAME = f"blendtweaks_studio_render-{VERSION}.zip"
 
 

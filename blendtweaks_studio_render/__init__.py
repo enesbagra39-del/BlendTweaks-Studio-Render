@@ -10,7 +10,7 @@ from . import operators, properties, ui
 bl_info = {
     "name": "BlendTweaks Studio Render",
     "author": "BlendTweaks",
-    "version": (1, 0, 0),
+    "version": (1, 0, 1),
     "blender": (3, 6, 0),
     "location": "View3D > Sidebar (N) > BlendTweaks",
     "description": (

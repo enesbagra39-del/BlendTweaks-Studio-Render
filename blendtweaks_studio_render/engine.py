@@ -7,6 +7,7 @@ while safely snapshotting and restoring the user's Blender scene.
 
 from __future__ import annotations
 
+from array import array
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -329,6 +330,20 @@ def build_render_queue(config: RenderConfig) -> list[RenderTask]:
                 )
             )
 
+    if config.render_turntable and config.turntable_frames > 0:
+        for i in range(config.turntable_frames):
+            az = (360.0 / config.turntable_frames) * i
+            fname = f"frame_{i + 1:03d}.png"
+            tasks.append(
+                RenderTask(
+                    kind="turntable",
+                    label=f"turntable/{fname}",
+                    filepath=turntable_dir / fname,
+                    azimuth_deg=az,
+                    elev_deg=18.0,
+                )
+            )
+
     if config.render_wireframe:
         tasks.append(
             RenderTask(
@@ -360,20 +375,6 @@ def build_render_queue(config: RenderConfig) -> list[RenderTask]:
             )
         )
 
-    if config.render_turntable and config.turntable_frames > 0:
-        for i in range(config.turntable_frames):
-            az = (360.0 / config.turntable_frames) * i
-            fname = f"frame_{i + 1:03d}.png"
-            tasks.append(
-                RenderTask(
-                    kind="turntable",
-                    label=f"turntable/{fname}",
-                    filepath=turntable_dir / fname,
-                    azimuth_deg=az,
-                    elev_deg=18.0,
-                )
-            )
-
     return tasks
 
 
@@ -391,7 +392,9 @@ class StudioRenderSession:
     _saved_scene: dict[str, Any] = field(default_factory=dict)
     _saved_hide_render: dict[str, bool] = field(default_factory=dict)
     _saved_mesh_hide_render: dict[str, bool] = field(default_factory=dict)
-    _original_mats: dict[str, list[bpy.types.Material | None]] = field(default_factory=dict)
+    _original_mesh_mats: dict[str, list[bpy.types.Material | None]] = field(default_factory=dict)
+    _original_poly_mat_indices: dict[str, array] = field(default_factory=dict)
+    _original_obj_slots: dict[str, list[tuple[str, bpy.types.Material | None]]] = field(default_factory=dict)
     _added_mods: list[tuple[bpy.types.Object, str]] = field(default_factory=list)
     _studio_world: bpy.types.World | None = None
     _clay_mat: bpy.types.Material | None = None
@@ -457,8 +460,20 @@ class StudioRenderSession:
                     self._saved_mesh_hide_render[obj.name] = obj.hide_render
                     obj.hide_render = True
 
-        # 3. Backup original materials
-        self._original_mats = {obj.name: list(obj.data.materials) for obj in self.mesh_objs}
+        # 3. Backup original materials, per-face material_index, and object-linked slots
+        self._original_mesh_mats.clear()
+        self._original_poly_mat_indices.clear()
+        self._original_obj_slots.clear()
+        for obj in self.mesh_objs:
+            mesh = obj.data
+            if mesh.name not in self._original_mesh_mats:
+                self._original_mesh_mats[mesh.name] = list(mesh.materials)
+                poly_count = len(mesh.polygons)
+                idx_buf = array("i", [0] * poly_count)
+                if poly_count > 0:
+                    mesh.polygons.foreach_get("material_index", idx_buf)
+                self._original_poly_mat_indices[mesh.name] = idx_buf
+            self._original_obj_slots[obj.name] = [(slot.link, slot.material) for slot in obj.material_slots]
 
         # 4. Compute bounds & create temporary studio world + rig
         _, _, self._center, self._radius = compute_bounds(self.mesh_objs)
@@ -486,11 +501,27 @@ class StudioRenderSession:
         self._added_mods.clear()
 
     def _restore_original_materials(self) -> None:
+        restored_meshes: set[str] = set()
         for obj in self.mesh_objs:
-            if obj and obj.name in bpy.data.objects:
-                obj.data.materials.clear()
-                for mat in self._original_mats.get(obj.name, []):
-                    obj.data.materials.append(mat)
+            if not obj or obj.name not in bpy.data.objects:
+                continue
+            mesh = obj.data
+            if mesh.name not in restored_meshes and mesh.name in self._original_mesh_mats:
+                mesh.materials.clear()
+                for mat in self._original_mesh_mats[mesh.name]:
+                    mesh.materials.append(mat)
+                saved_indices = self._original_poly_mat_indices.get(mesh.name)
+                if saved_indices is not None and len(saved_indices) == len(mesh.polygons) and len(saved_indices) > 0:
+                    mesh.polygons.foreach_set("material_index", saved_indices)
+                mesh.update()
+                restored_meshes.add(mesh.name)
+
+            saved_slots = self._original_obj_slots.get(obj.name)
+            if saved_slots:
+                for slot, (link_type, mat) in zip(obj.material_slots, saved_slots):
+                    slot.link = link_type
+                    if link_type == "OBJECT":
+                        slot.material = mat
 
     def _prepare_mode(self, kind: str) -> None:
         if self._active_mode == kind:

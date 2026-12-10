@@ -10,7 +10,7 @@ from . import operators, properties, ui
 bl_info = {
     "name": "BlendTweaks Studio Render",
     "author": "BlendTweaks",
-    "version": (1, 0, 1),
+    "version": (1, 0, 2),
     "blender": (3, 6, 0),
     "location": "View3D > Sidebar (N) > BlendTweaks",
     "description": (
@@ -32,14 +32,9 @@ def register() -> None:
     for cls in ALL_CLASSES:
         bpy.utils.register_class(cls)
     bpy.types.Scene.btsr_props = PointerProperty(type=properties.BTSR_Properties)
-    if properties._on_load_post not in bpy.app.handlers.load_post:
-        bpy.app.handlers.load_post.append(properties._on_load_post)
-    bpy.app.timers.register(properties.apply_saved_output_dir_to_scenes, first_interval=0.1)
 
 
 def unregister() -> None:
-    if properties._on_load_post in bpy.app.handlers.load_post:
-        bpy.app.handlers.load_post.remove(properties._on_load_post)
     if hasattr(bpy.types.Scene, "btsr_props"):
         del bpy.types.Scene.btsr_props
     for cls in reversed(ALL_CLASSES):

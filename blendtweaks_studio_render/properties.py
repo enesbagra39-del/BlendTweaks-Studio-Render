@@ -1,13 +1,11 @@
-"""Scene properties for BlendTweaks Studio Render."""
+"""Scene properties and addon preferences for BlendTweaks Studio Render."""
 
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
 import bpy
-from bpy.app.handlers import persistent
 from bpy.props import (
     BoolProperty,
     EnumProperty,
@@ -16,68 +14,12 @@ from bpy.props import (
     StringProperty,
 )
 
-DEFAULT_OUTPUT_PLACEHOLDER = ""
-_SUPPRESS_SAVE = False
-
-
-def _settings_file() -> Path:
-    cfg_dir = bpy.utils.user_resource("CONFIG", path="blendtweaks_studio_render", create=True)
-    if cfg_dir:
-        return Path(cfg_dir) / "settings.json"
-    return Path.home() / ".blendtweaks_studio_render.json"
-
-
-def load_saved_output_dir() -> str:
-    try:
-        path = _settings_file()
-        if path.is_file():
-            data = json.loads(path.read_text(encoding="utf-8"))
-            val = str(data.get("output_dir", "")).strip()
-            if val:
-                return val
-    except Exception:
-        pass
-    return ""
-
-
-def save_output_dir(raw_path: str) -> None:
-    val = (raw_path or "").strip()
-    if not val:
-        return
-    try:
-        path = _settings_file()
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"output_dir": val}, indent=2, ensure_ascii=False), encoding="utf-8")
-    except Exception:
-        pass
-
-
-def _on_output_dir_changed(self, context: bpy.types.Context) -> None:
-    if _SUPPRESS_SAVE:
-        return
-    val = (self.output_dir or "").strip()
-    if val:
-        save_output_dir(val)
-
-
-def apply_saved_output_dir_to_scenes() -> None:
-    global _SUPPRESS_SAVE
-    saved = load_saved_output_dir()
-    if not saved:
-        return
-    _SUPPRESS_SAVE = True
-    try:
-        for scene in bpy.data.scenes:
-            props = getattr(scene, "btsr_props", None)
-            if props is not None and not (props.output_dir or "").strip():
-                props.output_dir = saved
-    finally:
-        _SUPPRESS_SAVE = False
-
-
-@persistent
-def _on_load_post(_dummy) -> None:
-    apply_saved_output_dir_to_scenes()
+from .engine import (
+    STUDIO_COLLECTION_NAME,
+    compute_bounds,
+    create_studio_rig,
+    get_target_meshes,
+)
 
 
 def sanitize_folder_name(name: str) -> str:
@@ -86,12 +28,20 @@ def sanitize_folder_name(name: str) -> str:
     return cleaned or "Studio_Render"
 
 
+def get_addon_default_output_dir() -> str:
+    prefs_container = getattr(bpy.context, "preferences", None)
+    if prefs_container is None or not __package__:
+        return ""
+    addon_entry = prefs_container.addons.get(__package__)
+    if addon_entry is None or addon_entry.preferences is None:
+        return ""
+    return str(getattr(addon_entry.preferences, "default_output_dir", "") or "").strip()
+
+
 def resolve_base_output_dir(raw_path: str) -> Path:
     raw = (raw_path or "").strip()
     if not raw:
-        saved = load_saved_output_dir()
-        if saved:
-            raw = saved
+        raw = get_addon_default_output_dir()
 
     if not raw:
         if bpy.data.filepath:
@@ -149,14 +99,6 @@ def get_unique_render_dir(base_dir: Path, asset_name: str, create_subfolder: boo
         index += 1
 
 
-from .engine import (
-    STUDIO_COLLECTION_NAME,
-    compute_bounds,
-    create_studio_rig,
-    get_target_meshes,
-)
-
-
 def _on_framing_changed(self, context: bpy.types.Context) -> None:
     if self.is_rendering or STUDIO_COLLECTION_NAME not in bpy.data.collections:
         return
@@ -167,13 +109,27 @@ def _on_framing_changed(self, context: bpy.types.Context) -> None:
     create_studio_rig(context.scene, center, radius, camera_margin=self.camera_margin)
 
 
+class BTSR_AddonPreferences(bpy.types.AddonPreferences):
+    bl_idname = __package__
+
+    default_output_dir: StringProperty(
+        name="Default Output Folder",
+        description="Optional default folder used when the scene Output Folder field is left empty",
+        default="",
+        subtype="DIR_PATH",
+    )
+
+    def draw(self, context: bpy.types.Context) -> None:
+        layout = self.layout
+        layout.prop(self, "default_output_dir")
+
+
 class BTSR_Properties(bpy.types.PropertyGroup):
     output_dir: StringProperty(
         name="Output Folder",
-        description="Base folder where rendered model folders will be saved (remembered across Blender sessions)",
-        default=DEFAULT_OUTPUT_PLACEHOLDER,
+        description="Base folder where rendered model folders will be saved (leave empty to use Preferences default or next to .blend)",
+        default="",
         subtype="DIR_PATH",
-        update=_on_output_dir_changed,
     )
 
     asset_name: StringProperty(
@@ -294,4 +250,7 @@ class BTSR_Properties(bpy.types.PropertyGroup):
     last_output_dir: StringProperty(name="Last Output Folder", default="")
 
 
-CLASSES = (BTSR_Properties,)
+CLASSES = (
+    BTSR_AddonPreferences,
+    BTSR_Properties,
+)

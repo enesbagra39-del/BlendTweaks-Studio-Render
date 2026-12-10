@@ -45,10 +45,10 @@ Turn any 3D model into a marketplace-ready showcase (TurboSquid, CGTrader, Sketc
 
 ## Installation
 
-1. Download the latest `blendtweaks_studio_render-1.0.1.zip` from **Releases** (or **Gumroad**).
+1. Download the latest `blendtweaks_studio_render-1.0.2.zip` from **Releases** (or **Gumroad**).
 2. Open Blender → **Edit → Preferences → Add-ons** (or **Get Extensions** in Blender 4.2+).
 3. Click the dropdown menu (top right) → **Install from Disk...**
-4. Select `blendtweaks_studio_render-1.0.1.zip` and enable **Render: BlendTweaks Studio Render**.
+4. Select `blendtweaks_studio_render-1.0.2.zip` and enable **Render: BlendTweaks Studio Render**.
 5. Press `N` in the 3D Viewport and open the **BlendTweaks** tab.
 
 ---

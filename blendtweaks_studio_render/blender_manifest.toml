@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "blendtweaks_studio_render"
-version = "1.0.1"
+version = "1.0.2"
 name = "BlendTweaks Studio Render"
 tagline = "One-click studio renders, wireframe, UV checker & 360 turntable"
 maintainer = "BlendTweaks"
@@ -17,5 +17,4 @@ license = [
 ]
 
 [permissions]
-files = "Save rendered PNG images and remember output folder"
-network = "Check GitHub Releases for addon updates on request"
+files = "Save rendered PNG images to your chosen output folder"

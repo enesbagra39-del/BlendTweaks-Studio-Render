@@ -22,7 +22,6 @@ from .properties import (
     get_unique_render_dir,
     resolve_base_output_dir,
 )
-from . import updater
 
 
 def _redraw_ui(context: bpy.types.Context) -> None:
@@ -301,27 +300,10 @@ class BTSR_OT_open_output(bpy.types.Operator):
         return {"FINISHED"}
 
 
-class BTSR_OT_check_updates(bpy.types.Operator):
-    """Check GitHub Releases for a newer version of BlendTweaks Studio Render"""
-
-    bl_idname = "btsr.check_updates"
-    bl_label = "Check for Updates"
-
-    def execute(self, context: bpy.types.Context) -> set[str]:
-        ok = updater.check_for_updates_async()
-        _redraw_ui(context)
-        if not ok:
-            self.report({"WARNING"}, updater.STATE.message)
-        else:
-            self.report({"INFO"}, "Checking GitHub for updates...")
-        return {"FINISHED"}
-
-
 CLASSES = (
     BTSR_OT_render_pack,
     BTSR_OT_cancel_render,
     BTSR_OT_preview_rig,
     BTSR_OT_clear_rig,
     BTSR_OT_open_output,
-    BTSR_OT_check_updates,
 )

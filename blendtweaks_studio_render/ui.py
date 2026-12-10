@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import bpy
 
-from . import updater
 from .engine import STUDIO_COLLECTION_NAME
 from .properties import (
     detect_asset_name,
@@ -50,7 +49,7 @@ class BTSR_PT_main_panel(bpy.types.Panel):
         box = layout.box()
         box.label(text="Output Folder", icon="FILE_FOLDER")
         row = box.row(align=True)
-        row.prop(props, "output_dir", text="")
+        row.prop(props, "output_dir", text="", placeholder="Default (Preferences or .blend folder)")
         row.operator("btsr.open_output", text="", icon="FOLDER_REDIRECT")
         box.prop(props, "auto_subfolder")
         if props.auto_subfolder:
@@ -116,30 +115,6 @@ class BTSR_PT_main_panel(bpy.types.Panel):
                 text=f"Render Studio Pack ({total_shots})",
                 icon="RENDER_ANIMATION",
             )
-
-        # Footer / Community Links & Updates
-        layout.separator(factor=0.5)
-        foot = layout.box()
-        foot.label(text=f"BlendTweaks Studio Render v{updater.CURRENT_VERSION_STR}", icon="FUND")
-        links = foot.row(align=True)
-        op_yt = links.operator("wm.url_open", text="YouTube", icon="PLAY")
-        op_yt.url = "https://www.youtube.com/@BlendTweaks"
-        op_gh = links.operator("wm.url_open", text="GitHub", icon="URL")
-        op_gh.url = "https://github.com/enesbagra39-del/BlendTweaks-Studio-Render"
-        op_gr = links.operator("wm.url_open", text="Support", icon="HEART")
-        op_gr.url = "https://gaydor05.gumroad.com"
-
-        st = updater.STATE
-        if st.status == "update_available":
-            upd_row = foot.row()
-            upd_row.alert = True
-            op_dl = upd_row.operator("wm.url_open", text=f"Download {st.latest_version}", icon="IMPORT")
-            op_dl.url = st.release_url
-        else:
-            upd_row = foot.row()
-            upd_row.enabled = (st.status != "checking")
-            btn_text = st.message if st.message else "Check for Updates"
-            upd_row.operator("btsr.check_updates", text=btn_text, icon="FILE_REFRESH")
 
 
 CLASSES = (BTSR_PT_main_panel,)
